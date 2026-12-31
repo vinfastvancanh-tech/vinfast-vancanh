@@ -1,0 +1,70 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# agent / scratch (local HTML exports, tool output)
+agent-tools*.html
+.agent-tools/
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files
+.env
+.env*.local
+
+# VPS / SSH ghi chú cục bộ (không commit)
+deploy/*.local.md
+deploy/.ssh/
+
+# UI audit session (local only)
+docs/ui-audit/.auth/
+
+# playwright / impeccable runs
+/test-results/
+/playwright-report/
+
+# drizzle — journal + snapshots cần trong image/clone (migrate)
+# drizzle/meta
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# VPS media + DB dumps (nguồn chính / backup local)
+/uploads/
+/backups/
+# Legacy upload path (migrate → uploads/)
+/public/uploads/
+
+# HTML gốc tham chiếu
+/legacy/
+
+# Docker local (rclone mount paths)
+docker-compose.override.yml
+/docs/vm-access.local.md
+*.ppk
+.env.*
+!.env.example
