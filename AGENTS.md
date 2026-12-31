@@ -1,3 +1,7 @@
+## Git cho VinFast Vân Canh
+
+Khi được yêu cầu push hoặc pull, đọc [quy trình Git](docs/git-workflow.md). Dùng `origin` tại `https://github.com/vinfastvancanh-tech/vinfast-vancanh.git`, nhánh mặc định `main`. Mặc định lấy mã từ bản Git mới trên VM. Xem `docs/vm-access.local.md` nếu có để xác định thư mục.
+
 # Multi-agent UI audit — VinFast landing
 
 ## Kiến trúc
