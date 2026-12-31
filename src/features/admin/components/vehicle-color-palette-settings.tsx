@@ -170,10 +170,6 @@ export function VehicleColorPaletteSettings({
       variant="plain"
       header={<EntityHeader title="Bảng màu xe (catalog & PDP)" />}
     >
-      <p className="mb-4 text-sm text-muted-foreground">
-        Danh sách này dùng cho select màu khi sửa xe. Catalog và chấm màu PDP
-        lấy hex từ đây — không còn hardcode trong code.
-      </p>
       {loadError ? (
         <p className="mb-4 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
           {loadError}
