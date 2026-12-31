@@ -1,0 +1,23 @@
+# Copy → docker-compose.override.yml sau khi đã `rclone config` trên máy host.
+# Windows (PowerShell):
+#   Copy-Item docker-compose.override.example.yml docker-compose.override.yml
+#   # Sửa RCLONE_CONFIG_FILE trỏ tới %APPDATA%\rclone\rclone.conf
+
+services:
+  worker:
+    environment:
+      RCLONE_CONFIG: /config/rclone/rclone.conf
+      RCLONE_REMOTE: gdrive-vinfast:vinfast-vc-backup
+    volumes:
+      - vinfast_uploads:/app/uploads
+      - vinfast_backups:/app/backups
+      - C:/Users/YOUR_USER/AppData/Roaming/rclone/rclone.conf:/config/rclone/rclone.conf:ro
+
+  cron:
+    environment:
+      RCLONE_CONFIG: /config/rclone/rclone.conf
+      RCLONE_REMOTE: gdrive-vinfast:vinfast-vc-backup
+    volumes:
+      - vinfast_uploads:/app/uploads
+      - vinfast_backups:/app/backups
+      - C:/Users/YOUR_USER/AppData/Roaming/rclone/rclone.conf:/config/rclone/rclone.conf:ro

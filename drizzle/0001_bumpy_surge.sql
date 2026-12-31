@@ -1,0 +1,1 @@
+ALTER TABLE "vehicles" ADD COLUMN "default_color_id" text;

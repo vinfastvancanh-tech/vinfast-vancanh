@@ -1,0 +1,19 @@
+# Production overlay: không publish Postgres/Redis, app chỉ localhost (nginx reverse proxy).
+# Usage: docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
+
+services:
+  postgres:
+    ports: !reset []
+
+  redis:
+    ports: !reset []
+
+  app:
+    # Replace, do not merge the base public 3000:3000 binding. Compose >= 2.24.4.
+    ports: !override
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - ./drizzle:/app/drizzle:ro
+
+  worker:
+    ports: !reset []

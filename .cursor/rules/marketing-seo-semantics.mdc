@@ -1,0 +1,37 @@
+---
+description: SEO semantics cho marketing — chỉ HTML (h1–h3, main, section, article, metadata). Không đổi className/CSS.
+globs: src/app/(marketing)/**/*.tsx,src/components/marketing/**/*.tsx,src/lib/markdown.tsx,src/lib/article-content.ts
+alwaysApply: false
+---
+
+# Marketing SEO — semantic HTML only
+
+**Không** sửa `className`, Tailwind, `style`, layout CSS, hoặc animation. Chỉ: thẻ heading, landmark (`main`, `section`, `article`, `nav`, `aside`, `footer`), `id`/`aria-*`, và `metadata` / `generateMetadata`.
+
+## Một trang = một H1
+
+- Mỗi **route** public có đúng **một** `<h1>` (visible hoặc `sr-only` nếu hero là visual).
+- Không thêm H1 thứ hai; nội dung bài PDP/blog dùng `h2`+ (markdown/HTML **không** chứa `h1` khi trang đã có `h1`).
+
+## Thứ bậc heading
+
+- Section chính: `h2` (catalog, dịch vụ, tin tức, block form…).
+- Card / mục con trong section: `h3`.
+- Eyebrow / nhãn phụ: `<p>`, không dùng heading cho một dòng meta.
+
+## Landmarks
+
+- Marketing layout: một `<main>` bọc `{children}`.
+- Mỗi block nav anchor (`#xe`, `#uudai`, …): `<section id="…">` + `aria-labelledby` trỏ tới `id` của `h2`.
+- Danh sách bài / xe: bọc từng item trong `<article>` khi là đơn vị nội dung độc lập.
+
+## Metadata (Next.js)
+
+- Trang index: `export const metadata`.
+- Trang động (`[slug]`): `generateMetadata` — `title` + `description` từ dữ liệu.
+
+## Kiểm tra trước khi merge
+
+1. View source / a11y tree: đếm `h1` = 1 trên route.
+2. Outline: không nhảy cấp (vd. `h2` → `h4`).
+3. Không diff CSS trừ khi user yêu cầu.

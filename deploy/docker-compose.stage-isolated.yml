@@ -1,0 +1,65 @@
+# Standalone, not a production overlay. Never combine with production compose.
+# Using a private network, no worker/cron and no production .env.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: stage
+      POSTGRES_PASSWORD: stage-local-os-only
+      POSTGRES_DB: stage
+    volumes:
+      - vinfast_pg:/var/lib/postgresql/data
+    networks: [isolated]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stage -d stage"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - vinfast_redis:/data
+    networks: [isolated]
+  app:
+    image: ${VF_RELEASE_IMAGE:?set-tested-image-tag}
+    environment:
+      PGHOST: postgres
+      PGUSER: stage
+      PGPASSWORD: stage-local-os-only
+      PGDATABASE: stage
+      DATABASE_URL: postgresql://stage:stage-local-os-only@postgres:5432/stage
+      REDIS_URL: redis://redis:6379
+      APP_URL: http://127.0.0.1:13001
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:13001
+      BETTER_AUTH_URL: http://127.0.0.1:13001
+      INTERNAL_APP_URL: http://app:3000
+      BETTER_AUTH_SECRET: ${STAGE_AUTH_SECRET:?set-random-stage-only}
+      LANDING_API_KEY: ${STAGE_API_KEY:?set-random-stage-only}
+      ALLOW_PUBLIC_SIGNUP: "false"
+      SEO_INDEXING_ENABLED: "false"
+      RUN_DB_SEED: "false"
+    ports:
+      - "127.0.0.1:13001:3000"
+    volumes:
+      - vinfast_uploads:/app/uploads
+      - vinfast_backups:/app/backups
+    networks: [isolated]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+networks:
+  isolated:
+    internal: true
+volumes:
+  vinfast_pg:
+  vinfast_redis:
+  vinfast_uploads:
+  vinfast_backups:

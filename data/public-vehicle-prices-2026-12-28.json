@@ -1,0 +1,152 @@
+{
+  "asOfDate": "2026-12-28",
+  "rows": [
+    {
+      "slug": "amio",
+      "priceWithBatteryVnd": 9600000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 1578000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "amio-s",
+      "priceWithBatteryVnd": 9600000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 1578000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "amio-s2",
+      "priceWithBatteryVnd": 12500000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 1540000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "evo",
+      "priceWithBatteryVnd": 21100000,
+      "priceRentBatteryVnd": 15800000,
+      "registrationFeeWithBatteryVnd": 2376000,
+      "registrationFeeRentBatteryVnd": 2376000
+    },
+    {
+      "slug": "evo-grand",
+      "priceWithBatteryVnd": 19500000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 2420000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "evo-grand-ii",
+      "priceWithBatteryVnd": 22900000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 2518000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "evo-grand-limited",
+      "priceWithBatteryVnd": 26900000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 2598000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "evo-grand-lite",
+      "priceWithBatteryVnd": 14500000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 2360000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "evo-grand-premia",
+      "priceWithBatteryVnd": 24900000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 2558000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "evo-lite",
+      "priceWithBatteryVnd": 17800000,
+      "priceRentBatteryVnd": 13200000,
+      "registrationFeeWithBatteryVnd": 2340000,
+      "registrationFeeRentBatteryVnd": 2340000
+    },
+    {
+      "slug": "feliz-2025",
+      "priceWithBatteryVnd": 23000000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 2518000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "feliz-2027",
+      "priceWithBatteryVnd": 23900000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 2538000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "feliz-ii",
+      "priceWithBatteryVnd": 24700000,
+      "priceRentBatteryVnd": 19000000,
+      "registrationFeeWithBatteryVnd": 2458000,
+      "registrationFeeRentBatteryVnd": 2458000
+    },
+    {
+      "slug": "flazz",
+      "priceWithBatteryVnd": 12200000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 2320000,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "flazz-max",
+      "priceWithBatteryVnd": 15300000,
+      "priceRentBatteryVnd": 10500000,
+      "registrationFeeWithBatteryVnd": 1550000,
+      "registrationFeeRentBatteryVnd": 1550000
+    },
+    {
+      "slug": "kinet",
+      "priceWithBatteryVnd": 43900000,
+      "priceRentBatteryVnd": 34000000,
+      "registrationFeeWithBatteryVnd": 2800000,
+      "registrationFeeRentBatteryVnd": 2800000
+    },
+    {
+      "slug": "kyo",
+      "priceWithBatteryVnd": 30300000,
+      "priceRentBatteryVnd": 25000000,
+      "registrationFeeWithBatteryVnd": 2600000,
+      "registrationFeeRentBatteryVnd": 2600000
+    },
+    {
+      "slug": "rasad",
+      "priceWithBatteryVnd": 65900000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": null,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "sadie",
+      "priceWithBatteryVnd": 51900000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": null,
+      "registrationFeeRentBatteryVnd": null
+    },
+    {
+      "slug": "viper",
+      "priceWithBatteryVnd": 34600000,
+      "priceRentBatteryVnd": 29000000,
+      "registrationFeeWithBatteryVnd": 2798000,
+      "registrationFeeRentBatteryVnd": 2798000
+    },
+    {
+      "slug": "zgoo",
+      "priceWithBatteryVnd": 11300000,
+      "priceRentBatteryVnd": null,
+      "registrationFeeWithBatteryVnd": 2320000,
+      "registrationFeeRentBatteryVnd": null
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Chuẩn hóa liên kết bản đồ đúng đại lý
+
+Google Maps: [trang địa điểm đã xác minh](https://www.google.com/maps/place/Vinfast+V%C3%A2n+Canh/@21.0348508,105.737097,17z/data=!3m1!4b1!4m6!3m5!1s0x313455001c667641:0xab61b20a253752e3!8m2!3d21.0348508!4d105.737097!16s%2Fg%2F11zx_6x10s). Link query hiện tại dẫn đúng địa điểm và iframe hoạt động; thử trực tiếp link place với output=embed từng không hiển thị nên đã khôi phục. Candidate tách đích CTA/hasMap (direct place) và nguồn iframe (query cũ), chỉ khi đúng địa chỉ và exact link đã xác minh. Không thay CMS, GBP, pin, địa chỉ, social, giá, URL bài viết. Link CMS khác/địa chỉ mới không bị override. Cùng candidate postal code 13224, 10/10 logic test đạt; SSR và kiểm build/iframe trực quan chưa chạy. Chưa triển khai.

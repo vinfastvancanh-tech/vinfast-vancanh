@@ -1,0 +1,1 @@
+ALTER TABLE "vehicle_pdp_specs_meta" ADD COLUMN IF NOT EXISTS "is_published" boolean DEFAULT false NOT NULL;

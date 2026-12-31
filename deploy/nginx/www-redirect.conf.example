@@ -1,0 +1,18 @@
+# Operator template. First confirm www DNS routes to this origin and a
+# trusted certificate includes www.vinfastvancanh.vn. Do not copy this
+# file as-is: replace TLS paths with verified existing certificate paths.
+# Preserve apex/admin and default servers.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name www.vinfastvancanh.vn;
+    return 308 https://vinfastvancanh.vn$request_uri;
+}
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name www.vinfastvancanh.vn;
+    ssl_certificate     /etc/letsencrypt/live/CERT_NAME/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/CERT_NAME/privkey.pem;
+    return 308 https://vinfastvancanh.vn$request_uri;
+}

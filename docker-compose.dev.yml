@@ -1,0 +1,33 @@
+# Dev overlay: hot reload, không cần `docker compose up --build` mỗi lần sửa UI.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build   # lần đầu / đổi package.json
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d           # chỉ start
+#
+# Hoặc: pnpm compose:dev
+
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    image: vinfast-landing:dev
+  worker:
+    build:
+      context: .
+      target: dev
+    image: vinfast-landing:dev
+    environment:
+      NODE_ENV: development
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - vinfast_uploads:/app/uploads
+      - vinfast_backups:/app/backups
+      - .:/app
+      - vinfast_node_modules:/app/node_modules
+    command: ["pnpm", "dev", "--hostname", "0.0.0.0", "--port", "3000"]
+    healthcheck:
+      start_period: 120s
+
+volumes:
+  vinfast_node_modules:

@@ -1,0 +1,15 @@
+# Only with exact staged SHA image, after release approval.
+# Do not invoke with a different project or missing environment variables.
+services:
+  app:
+    image: ${VF_RELEASE_IMAGE:?set-tested-image-tag}
+    env_file: !override
+      - ${VF_PRODUCTION_ENV:?absolute-path-to-original-env}
+  worker:
+    image: ${VF_RELEASE_WORKER_IMAGE:?set-tested-worker-tag}
+    env_file: !override
+      - ${VF_PRODUCTION_ENV:?absolute-path-to-original-env}
+  cron:
+    image: ${VF_RELEASE_CRON_IMAGE:?set-tested-cron-tag}
+    env_file: !override
+      - ${VF_PRODUCTION_ENV:?absolute-path-to-original-env}

@@ -1,0 +1,1 @@
+ALTER TABLE "landing_promo" ADD COLUMN IF NOT EXISTS "theme_id" text DEFAULT 'vinfast-sky' NOT NULL;

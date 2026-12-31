@@ -1,0 +1,131 @@
+# Postgres + Redis + app (Next FE+BFF) + worker BullMQ
+#
+#   docker compose up -d --build
+#   RUN_DB_SEED=true docker compose up -d --build   # lần đầu + tạo admin
+#
+# Cron + rclone mount: xem docs/DOCKER-COMPOSE.md và docker-compose.override.example.yml
+
+x-app-env: &app-env
+  PGHOST: postgres
+  PGUSER: vinfast
+  PGDATABASE: vinfast
+  PGPASSWORD: vinfast
+  DATABASE_URL: postgresql://vinfast:vinfast@postgres:5432/vinfast
+  REDIS_URL: redis://redis:6379
+  APP_URL: ${APP_URL:-http://localhost:3000}
+  NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+  BETTER_AUTH_URL: ${BETTER_AUTH_URL:-${APP_URL:-http://localhost:3000}}
+  INTERNAL_APP_URL: ${INTERNAL_APP_URL:-http://app:3000}
+
+x-data-volumes: &data-volumes
+  - vinfast_uploads:/app/uploads
+  - vinfast_backups:/app/backups
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: vinfast
+      POSTGRES_PASSWORD: vinfast
+      POSTGRES_DB: vinfast
+    volumes:
+      - vinfast_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vinfast -d vinfast"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - vinfast_redis:/data
+
+  app:
+    image: vinfast-landing:local
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_GA4_MEASUREMENT_ID: ${NEXT_PUBLIC_GA4_MEASUREMENT_ID:-}
+        NEXT_PUBLIC_GA4_PRIVACY_READY: ${NEXT_PUBLIC_GA4_PRIVACY_READY:-false}
+    container_name: vinfast-app
+    env_file:
+      - .env
+    environment:
+      <<: *app-env
+      RUN_DB_SEED: ${RUN_DB_SEED:-false}
+    ports:
+      - "3000:3000"
+    volumes: *data-volumes
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 90s
+
+  worker:
+    image: vinfast-landing:local
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_GA4_MEASUREMENT_ID: ${NEXT_PUBLIC_GA4_MEASUREMENT_ID:-}
+        NEXT_PUBLIC_GA4_PRIVACY_READY: ${NEXT_PUBLIC_GA4_PRIVACY_READY:-false}
+    container_name: vinfast-worker
+    env_file:
+      - .env
+    environment:
+      <<: *app-env
+      RUN_DB_SEED: "false"
+    entrypoint: ["docker/entrypoint-app.sh"]
+    command: ["pnpm", "worker"]
+    volumes: *data-volumes
+    depends_on:
+      app:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+
+  cron:
+    image: vinfast-landing:local
+    profiles: ["cron"]
+    container_name: vinfast-cron
+    env_file:
+      - .env
+    environment:
+      <<: *app-env
+      RUN_DB_SEED: "false"
+    entrypoint: ["docker/entrypoint-app.sh"]
+    command: ["pnpm", "cron"]
+    volumes: *data-volumes
+    depends_on:
+      app:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+
+volumes:
+  vinfast_pg:
+  vinfast_redis:
+  vinfast_uploads:
+  vinfast_backups:
